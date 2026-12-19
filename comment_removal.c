@@ -1,44 +1,32 @@
 #include<stdio.h>
-#include"header.h"
-void remove_comment(const char *input, const char* output)
+void remove_comments(FILE *ip,FILE *temp1)
 {
-FILE *ip =fopen("input","r");
-FILE *op =fopen("output","r");
-char ch,c;
-while((ch=fgetc(ip))!=EOF)
-{
-    if(ch=='/')
-    {
-         c=fgetc(ip); 
-        if(c=='/')
-        {
-             while((c=fgetc(ip))!='\n' && c != EOF);
-        }
-        else if(c=='*')
-        {
-            while((ch=fgetc(ip))!= EOF)
-            {
-                 if(ch== '*')
-                 {
-                     c=fgetc(ip);
-                        if(c=='/')
-                        {
-                            break;
-                        }
-                }
-            }
-        }
-        else 
-        {
-             fputc(ch,op);
-             fputc(c,op);
-        }
-    }
-    else
-    {
-         fputc(ch,op);
-    }
+	char c,ch;
+	while((c=fgetc(ip))!=EOF)
+	{
+		
+		if(c=='/')
+		{
+			ch=fgetc(ip);
+			if(ch=='/')
+			{
+				while((((ch=fgetc(ip)))!='\n') && (ch!=EOF));
+				
+				fputc('\n',temp1);
+			}
+			else if(ch=='*')
+			{
+				while(!(((c=fgetc(ip))=='*')&& ((ch=fgetc(ip))=='/')));
+				
+			}
+			else
+			{
+				fputc(c,temp1);
+				fseek(ip,-1,SEEK_CUR);
+			}
+		}
+		else
+			fputc(c,temp1);
+	}
 }
-fclose(ip);
-fclose(op);
-}
+
