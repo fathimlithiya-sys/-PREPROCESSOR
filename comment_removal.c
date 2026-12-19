@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include "header.h"
 void remove_comments(FILE *ip,FILE *temp1)
 {
 	char c,ch;
